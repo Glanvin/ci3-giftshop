@@ -74,17 +74,16 @@ class Reservation_model extends CI_Model {
 			->where('id', $product_id)
 			->update('products');
 
-		if ($this->db->table_exists('inventory_logs')) {
-			$this->db->insert('inventory_logs', array(
-				'product_id' => (int) $product_id,
-				'user_id' => (int) $user_id,
-				'action' => 'reservation',
-				'quantity_change' => -$quantity,
-				'previous_quantity' => $previous_quantity,
-				'new_quantity' => $new_quantity,
-				'reference_no' => $reference_no
-			));
-		}
+		$this->db->insert('inventory_logs', array(
+			'product_id' => (int) $product_id,
+			'user_id' => (int) $user_id,
+			'action' => 'reservation',
+			'quantity_change' => -$quantity,
+			'previous_quantity' => $previous_quantity,
+			'new_quantity' => $new_quantity,
+			'reference_no' => $reference_no
+		));
+
 		return $this->db->affected_rows() > 0;
 	}
 

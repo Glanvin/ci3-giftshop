@@ -56,9 +56,17 @@ class Category_model extends CI_Model {
 		return $this->db->insert('categories', $data);
 	}
 	public function delete($id)
-    {
-        return $this->db->delete('categories', array('id' => (int) $id));
-    }
+	{
+		$id = (int) $id;
+
+		// FK-safe: don't delete categories that still have products.
+		$used = $this->db->where('category_id', $id)->count_all_results('products');
+		if ($used > 0) {
+			return FALSE;
+		}
+
+		return $this->db->delete('categories', array('id' => $id));
+	}
 
 	/**
 	 * Gets the next display_order integer so new categories append to the bottom.

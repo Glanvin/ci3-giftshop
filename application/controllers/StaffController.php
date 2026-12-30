@@ -351,7 +351,7 @@ class StaffController extends CI_Controller {
 		if ($this->Product_model->delete((int) $id)) {
 			set_notification('success', 'Product deleted.');
 		} else {
-			set_notification('danger', 'Could not delete the product.');
+			set_notification('danger', 'Could not delete the product. It may have reservations or inventory logs.');
 		}
 		redirect('staff/inventory');
 	}

@@ -65,9 +65,9 @@ CREATE TABLE IF NOT EXISTS users (
 -- Inventory Logs
 -- -------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS inventory_logs (
-  id               INT(11) NOT NULL AUTO_INCREMENT,
-  product_id       INT(11) NOT NULL,
-  user_id          INT(11) NOT NULL,
+  id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  product_id       INT UNSIGNED NOT NULL,
+  user_id          INT UNSIGNED NOT NULL,
   action           ENUM('add','remove','update','reservation','fulfillment') NOT NULL,
   quantity_change  INT NOT NULL,
   previous_quantity INT NOT NULL,
@@ -115,6 +115,35 @@ CREATE TABLE IF NOT EXISTS reservation_items (
   KEY idx_item_reservation (reservation_id),
   KEY idx_item_product (product_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- -------------------------------------------------------------
+-- Foreign keys (simple relations)
+-- -------------------------------------------------------------
+ALTER TABLE products
+  ADD CONSTRAINT fk_products_category
+  FOREIGN KEY (category_id) REFERENCES categories(id)
+  ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE reservations
+  ADD CONSTRAINT fk_reservations_user
+  FOREIGN KEY (user_id) REFERENCES users(id)
+  ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE reservation_items
+  ADD CONSTRAINT fk_reservation_items_reservation
+  FOREIGN KEY (reservation_id) REFERENCES reservations(id)
+  ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_reservation_items_product
+  FOREIGN KEY (product_id) REFERENCES products(id)
+  ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE inventory_logs
+  ADD CONSTRAINT fk_inventory_logs_product
+  FOREIGN KEY (product_id) REFERENCES products(id)
+  ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_inventory_logs_user
+  FOREIGN KEY (user_id) REFERENCES users(id)
+  ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- =============================================================
 -- Seed data

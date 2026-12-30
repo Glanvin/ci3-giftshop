@@ -104,11 +104,19 @@ class Product_model extends CI_Model {
 		return $this->db->update('products',$data);
 	}
 
-	// Hard-deletes a product row by id.
-	// No soft delete: reservation_items may still reference the old id.
+	// Deletes a product row by id when it has no related records.
+	// FKs block deletion if reservation items / inventory logs reference it.
 	public function delete($id)
 	{
-		return $this->db->delete('products', array('id' =>$id));
+		$id = (int) $id;
+
+		$has_reservations = $this->db->where('product_id', $id)->count_all_results('reservation_items');
+		$has_logs = $this->db->where('product_id', $id)->count_all_results('inventory_logs');
+		if ($has_reservations > 0 || $has_logs > 0) {
+			return FALSE;
+		}
+
+		return $this->db->delete('products', array('id' => $id));
 	}
 
 	// Checks whether a SKU is already taken, returning a boolean.
@@ -277,19 +285,17 @@ class Product_model extends CI_Model {
 			return FALSE;
 		}
 
-		if ($this->db->table_exists('inventory_logs')) {
-			$this->db->insert('inventory_logs', array(
-				'product_id' => (int) $product_id,
-				'user_id' => (int) $created_by,
-				'action' => 'add',
-				'quantity_change' => (int) $quantity,
-				'previous_quantity' => $previous_quantity,
-				'new_quantity' => $new_quantity,
-				'reference_no' => $reference_no,
-				'supplier' => $supplier,
-				'notes' => $notes
-			));
-		}
+		$this->db->insert('inventory_logs', array(
+			'product_id' => (int) $product_id,
+			'user_id' => (int) $created_by,
+			'action' => 'add',
+			'quantity_change' => (int) $quantity,
+			'previous_quantity' => $previous_quantity,
+			'new_quantity' => $new_quantity,
+			'reference_no' => $reference_no,
+			'supplier' => $supplier,
+			'notes' => $notes
+		));
 
 		if ($this->db->trans_status() === FALSE) {
 			$this->db->trans_rollback();
@@ -301,10 +307,6 @@ class Product_model extends CI_Model {
 	/** Return the most recent inventory movements with their product and actor. */
 	public function get_inventory_logs($limit = 100)
 	{
-		if ( ! $this->db->table_exists('inventory_logs')) {
-			return array();
-		}
-
 		return $this->db
 			->select('l.*, p.name AS product_name, u.full_name AS actor_name')
 			->from('inventory_logs l')
