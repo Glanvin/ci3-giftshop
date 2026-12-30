@@ -59,6 +59,7 @@
                             <img src="<?php echo base_url(html_escape(giftshop_product_image_path($product['image_url']))); ?>" alt="<?php echo html_escape($product['name']); ?>" class="card-img-top">
                             <div class="card-body d-flex flex-column">
                                 <h5 class="product-name"><?php echo html_escape($product['name']); ?></h5>
+                                <div class="mb-1"><span class="badge text-bg-light border"><?php echo html_escape($product['tag_name'] ?: 'Others'); ?></span></div>
                                 <div class="product-meta">
                                     <span class="product-price">₱<?php echo number_format((float) $product['price'], 2); ?></span>
                                     <small class="product-category text-muted"><?php echo html_escape($product['category_name']); ?></small>

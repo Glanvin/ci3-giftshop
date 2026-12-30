@@ -20,12 +20,23 @@ CREATE TABLE IF NOT EXISTS categories (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- -------------------------------------------------------------
+-- Tags (single tag per product, based on categories)
+-- -------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tags (
+  id   INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_tag_name (name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- -------------------------------------------------------------
 -- Products
 -- -------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS products (
   id                  INT UNSIGNED NOT NULL AUTO_INCREMENT,
   name                VARCHAR(255)  NOT NULL,
   category_id         INT UNSIGNED  NOT NULL,
+  tag_id              INT UNSIGNED  NULL,
   description         TEXT          NULL,
   price               DECIMAL(10,2) NOT NULL DEFAULT 0.00,
   stock_quantity      INT           NOT NULL DEFAULT 0,
@@ -39,6 +50,7 @@ CREATE TABLE IF NOT EXISTS products (
   updated_at          DATETIME      NOT NULL,
   PRIMARY KEY (id),
   KEY idx_category (category_id),
+  KEY idx_tag (tag_id),
   UNIQUE KEY sku (sku)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -122,7 +134,10 @@ CREATE TABLE IF NOT EXISTS reservation_items (
 ALTER TABLE products
   ADD CONSTRAINT fk_products_category
   FOREIGN KEY (category_id) REFERENCES categories(id)
-  ON DELETE RESTRICT ON UPDATE CASCADE;
+  ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_products_tag
+  FOREIGN KEY (tag_id) REFERENCES tags(id)
+  ON DELETE SET NULL ON UPDATE CASCADE;
 
 ALTER TABLE reservations
   ADD CONSTRAINT fk_reservations_user
@@ -155,6 +170,9 @@ INSERT INTO categories (id, name, display_order) VALUES
   (3, 'PE Uniform',  3),
   (4, 'Merchandise', 4);
 
+INSERT INTO tags (name) SELECT name FROM categories ORDER BY display_order, id;
+INSERT INTO tags (name) VALUES ('Others');
+
 -- Demo logins:
 --   staff@cu.edu.ph    / password123
 --   student@cu.edu.ph  / password123
@@ -174,3 +192,10 @@ VALUES
   ('Alumni Mug', 4, 'Official collector alumni mug.', 280.00, 8, 'CU-MUG-01', NULL, 'Maroon', 'active', 5, 'uploads/products/1774267629_faye.jpg', NOW(), NOW()),
   ('PE Uniform Shirt', 3, 'Standard PE uniform shirt.', 450.00, 30, 'CU-PE-SHT', 'M', 'Red', 'active', 5, 'uploads/products/1774268779_Untitled design (5).png', NOW(), NOW()),
   ('School ID Lanyard', 4, 'Official lanyard with logo (pair of two).', 50.00, 0, 'CU-LAN-2', NULL, 'Maroon', 'out_of_stock', 5, 'uploads/products/1774338723_Untitled design (6).png', NOW(), NOW());
+
+-- Backfill product tags from categories (fallback to "Others")
+UPDATE products p
+LEFT JOIN categories c ON c.id = p.category_id
+LEFT JOIN tags t ON t.name = c.name
+SET p.tag_id = COALESCE(t.id, (SELECT id FROM tags WHERE name = 'Others' LIMIT 1))
+WHERE p.tag_id IS NULL;

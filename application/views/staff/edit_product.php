@@ -38,6 +38,18 @@
                         <?php if ( ! empty($field_errors['category_id'])): ?><small class="text-danger d-block"><?php echo html_escape($field_errors['category_id']); ?></small><?php endif; ?>
                     </div>
                     <div class="col-md-6">
+                        <label class="form-label">Tag</label>
+                        <select name="tag_id" class="form-select">
+                            <option value="">Auto (from category / Others)</option>
+                            <?php foreach (($tags ?? array()) as $tag): ?>
+                                <option value="<?php echo (int) $tag['id']; ?>" <?php echo set_select('tag_id', $tag['id'], (int) ($product['tag_id'] ?? 0) === (int) $tag['id']); ?>>
+                                    <?php echo html_escape($tag['name']); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <small class="text-muted d-block">Default tag comes from the product category; if none, "Others".</small>
+                    </div>
+                    <div class="col-md-6">
                         <label for="product-price" class="form-label">Base Price (₱)</label>
                         <input type="number" id="product-price" name="price" class="form-control" step="0.01" min="0" max="99999999.99" value="<?php echo set_value('price', $product['price']); ?>">
                         <?php if ( ! empty($field_errors['price'])): ?><small class="text-danger d-block"><?php echo html_escape($field_errors['price']); ?></small><?php endif; ?>

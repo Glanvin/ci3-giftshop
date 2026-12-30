@@ -52,6 +52,7 @@
                             <a href="<?php echo site_url('user/product/' . (int) $product['id']); ?>" class="text-decoration-none">
                                 <h5 class="product-name"><?php echo html_escape($product['name']); ?></h5>
                             </a>
+                            <div class="mb-1"><span class="badge text-bg-light border"><?php echo html_escape($product['tag_name'] ?: 'Others'); ?></span></div>
                             <div class="product-meta">
                                 <span class="product-price">₱<?php echo number_format((float) $product['price'], 2); ?></span>
                                 <small class="product-category text-muted"><?php echo html_escape($product['category_name']); ?></small>

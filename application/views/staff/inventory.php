@@ -65,11 +65,11 @@
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
-                    <tr><th>Image</th><th>Name</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th class="text-end">Actions</th></tr>
+                    <tr><th>Image</th><th>Name</th><th>SKU</th><th>Category</th><th>Tag</th><th>Price</th><th>Stock</th><th>Status</th><th class="text-end">Actions</th></tr>
                 </thead>
                 <tbody>
                     <?php if (empty($products)): ?>
-                        <tr><td colspan="8" class="text-center text-muted py-5">No products found.</td></tr>
+                        <tr><td colspan="9" class="text-center text-muted py-5">No products found.</td></tr>
                     <?php endif; ?>
                     <?php foreach ($products as $product): ?>
                         <?php
@@ -101,6 +101,7 @@
                             <td class="fw-semibold"><?php echo html_escape($product['name']); ?></td>
                             <td><?php echo html_escape($product['sku'] ?: '—'); ?></td>
                             <td><?php echo html_escape($product['category_name'] ?: '—'); ?></td>
+                            <td><?php echo html_escape($product['tag_name'] ?: 'Others'); ?></td>
                             <td>₱<?php echo number_format((float) $product['price'], 2); ?></td>
                             <td><?php echo (int) $product['stock_quantity']; ?></td>
                             <td><span class="badge rounded-pill <?php echo $badge_class; ?>"><?php echo html_escape($stock_state); ?></span></td>
@@ -130,6 +131,7 @@
                         <div class="col-md-6"><label class="form-label" for="new-product-name">Product Name</label><input id="new-product-name" type="text" name="name" class="form-control" value="<?php echo $modal_value('addProductModal', 'name'); ?>"><?php echo $modal_error('addProductModal', 'name'); ?></div>
                         <div class="col-md-6"><label class="form-label" for="new-product-sku">SKU</label><input id="new-product-sku" type="text" name="sku" class="form-control" value="<?php echo $modal_value('addProductModal', 'sku'); ?>"><?php echo $modal_error('addProductModal', 'sku'); ?></div>
                         <div class="col-md-6"><label class="form-label" for="new-product-category">Category</label><select id="new-product-category" name="category_id" class="form-select"><option value="">Select category</option><?php foreach ($categories as $category): ?><option value="<?php echo (int) $category['id']; ?>" <?php echo $modal_select('addProductModal', 'category_id', $category['id']); ?>><?php echo html_escape($category['name']); ?></option><?php endforeach; ?></select><?php echo $modal_error('addProductModal', 'category_id'); ?></div>
+                        <div class="col-md-6"><label class="form-label" for="new-product-tag">Tag</label><select id="new-product-tag" name="tag_id" class="form-select"><option value="">Auto (from category / Others)</option><?php foreach (($tags ?? array()) as $tag): ?><option value="<?php echo (int) $tag['id']; ?>" <?php echo $modal_select('addProductModal', 'tag_id', $tag['id']); ?>><?php echo html_escape($tag['name']); ?></option><?php endforeach; ?></select></div>
                         <div class="col-md-6"><label class="form-label" for="product-price">Base Price (₱)</label><input id="product-price" type="number" name="price" class="form-control" min="0" max="99999999.99" step="0.01" value="<?php echo $modal_value('addProductModal', 'price'); ?>"><?php echo $modal_error('addProductModal', 'price'); ?></div>
                         <div class="col-md-6">
                             <label for="product-markup" class="form-label">Markup (%)</label>

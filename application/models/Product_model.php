@@ -27,8 +27,9 @@ class Product_model extends CI_Model {
 	 */
 	public function get_catalog($search = NULL, $category = NULL,$sort = 'newest', $limit = NULL,$offset = 0)
 	{
-		$this->db->select('p.*, c.name AS category_name');
+		$this->db->select('p.*, c.name AS category_name, t.name AS tag_name');
 		$this->db->from('products p');$this->db->join('categories c', 'p.category_id = c.id', 'left');
+		$this->db->join('tags t', 'p.tag_id = t.id', 'left');
 
 		if (!empty($search)) {$this->db->group_start()
 				->like('p.name', $search)
@@ -79,8 +80,9 @@ class Product_model extends CI_Model {
 	// $active_only defaults TRUE so the public shop hides inactive products.
 	public function get_by_id($id,$active_only = TRUE)
 	{
-		$this->db->select('p.*, c.name AS category_name');
+		$this->db->select('p.*, c.name AS category_name, t.name AS tag_name');
 		$this->db->from('products p');$this->db->join('categories c', 'p.category_id = c.id', 'left');
+		$this->db->join('tags t', 'p.tag_id = t.id', 'left');
 		$this->db->where('p.id',$id);
 		if ($active_only) {$this->db->where('p.status', 'active');
 		}
@@ -193,8 +195,9 @@ class Product_model extends CI_Model {
 	 */
 	public function get_by_filter($filter = 'all')
 	{
-		$this->db->select('p.*, c.name AS category_name');
+		$this->db->select('p.*, c.name AS category_name, t.name AS tag_name');
 		$this->db->from('products p');$this->db->join('categories c', 'p.category_id = c.id', 'left');
+		$this->db->join('tags t', 'p.tag_id = t.id', 'left');
 
 		switch ($filter) {
 			case 'active':

@@ -15,6 +15,9 @@
                 <span class="badge bg-danger-subtle text-danger mb-2">
                     <?php echo html_escape($product['category_name']); ?>
                 </span>
+                <span class="badge bg-secondary-subtle text-secondary mb-2">
+                    Tag: <?php echo html_escape($product['tag_name'] ?: 'Others'); ?>
+                </span>
                 <?php if ($product['sku']): ?>
                     <p class="text-muted mb-1"><strong>SKU:</strong> <?php echo html_escape($product['sku']); ?></p>
                 <?php endif; ?>

@@ -12,6 +12,7 @@ class StaffController extends CI_Controller {
 		parent::__construct();
 		$this->load->model('User_model');$this->load->model('Product_model');
 		$this->load->model('Category_model');$this->load->model('Reservation_model');
+		$this->load->model('Tag_model');
 		$this->load->library('upload');$this->config->load('form_rules');
 
 		if ( ! $this->User_model->is_staff($this->session->userdata('role'))) {
@@ -102,6 +103,7 @@ class StaffController extends CI_Controller {
 	    } else {
 	        // Insert new category
 	        $this->Category_model->add(array('name' => $category_name));
+	        $this->Tag_model->ensure_for_category_name($category_name);
 	        $this->session->set_flashdata('message', 'Category added successfully!');
 	    }
 
@@ -159,9 +161,16 @@ class StaffController extends CI_Controller {
 			return;
 		}
 
+		$tag_id = (int) $this->input->post('tag_id', TRUE);
+		if ($tag_id <= 0 || ! $this->Tag_model->get_by_id($tag_id)) {
+			$category = $this->db->select('name')->get_where('categories', array('id' => (int) $this->input->post('category_id')))->row_array();
+			$tag_id = $category ? $this->Tag_model->ensure_for_category_name($category['name']) : $this->Tag_model->ensure_others();
+		}
+
 		$product = array(
 			'name' => $this->input->post('name', TRUE),
 			'category_id' => (int) $this->input->post('category_id'),
+			'tag_id' => $tag_id,
 			'description' => $this->input->post('description', TRUE),
 			'price' => $total_price,
 			'stock_quantity' => (int) $this->input->post('stock_quantity'),
@@ -302,9 +311,16 @@ class StaffController extends CI_Controller {
 						$error = $upload['error'];
 						$manual_field_errors['product_image'] = $error;
 					} else {
+						$tag_id = (int) $this->input->post('tag_id', TRUE);
+						if ($tag_id <= 0 || ! $this->Tag_model->get_by_id($tag_id)) {
+							$category = $this->db->select('name')->get_where('categories', array('id' => (int) $this->input->post('category_id')))->row_array();
+							$tag_id = $category ? $this->Tag_model->ensure_for_category_name($category['name']) : $this->Tag_model->ensure_others();
+						}
+
 						$fields = array(
 							'name' => $this->input->post('name', TRUE),
 							'category_id' => (int) $this->input->post('category_id'),
+							'tag_id' => $tag_id,
 							'description' => $this->input->post('description', TRUE),
 							'price' => $total_price,
 							'stock_quantity' => (int) $this->input->post('stock_quantity'),
@@ -326,13 +342,16 @@ class StaffController extends CI_Controller {
 			}
 		}
 
+		$this->Tag_model->sync_from_categories();
+
 		$data = array(
 			'title' => 'Edit Product',
 			'active' => 'inventory',
 			'error' => $error,
 			'field_errors' => $manual_field_errors + $this->form_validation->error_array(),
 			'product' => $product,
-			'categories' => $this->Category_model->get_all()
+			'categories' => $this->Category_model->get_all(),
+			'tags' => $this->Tag_model->get_all()
 		);
 
 		$this->load->view('templates/staff_header', $data);
@@ -534,6 +553,7 @@ class StaffController extends CI_Controller {
 	private function _render_inventory($open_modal = '', $upload_error = NULL, $selected_stock_product = NULL)
 	{
 		$this->load->helper('pricing');
+		$this->Tag_model->sync_from_categories();
 		$filter = $this->input->get('filter', TRUE);
 		if ( ! in_array($filter, array('active', 'low', 'out'), TRUE)) {
 			$filter = 'all';
@@ -546,6 +566,7 @@ class StaffController extends CI_Controller {
 			'products' => $this->Product_model->get_by_filter($filter),
 			'counts' => $this->Product_model->get_counts(),
 			'categories' => $this->Category_model->get_all(),
+			'tags' => $this->Tag_model->get_all(),
 			'inventory_logs' => $this->Product_model->get_inventory_logs(100),
 			'message' => $this->session->flashdata('message'),
 			'open_modal' => $open_modal,
