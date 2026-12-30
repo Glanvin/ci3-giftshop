@@ -13,17 +13,20 @@ raw SQL in views.
 
 ## Setup
 
-1. Create the database and tables, then seed demo data:
+1. Create the database and tables, then seed demo data. See
+   [`sql/README.md`](sql/README.md) for step-by-step XAMPP/phpMyAdmin
+   instructions, including how to drop an existing or outdated database first:
 
    ```sql
    -- run with your MySQL client / phpMyAdmin
    SOURCE sql/giftshop.sql;
    ```
 
-   This creates `db_CUGiftshop` (categories, products, users, reservations,
-   reservation_items) and loads demo users + sample products. Product
-   images are stored in `uploads/products/` (paths in the DB are relative, so
-   they already work — no CodeIgniter `/index.php` prefix needed).
+   This creates `db_CUGiftshop` (categories, tags, products, users,
+   reservations, reservation_items, inventory_logs) and loads demo users +
+   sample products. Product images are stored in `uploads/products/` (paths
+   in the DB are relative, so they already work — no CodeIgniter `/index.php`
+   prefix needed).
 
 2. Confirm DB credentials in `application/config/database.php`
    (defaults: host `127.0.0.1`, user `root`, password `''`, database

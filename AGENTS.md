@@ -9,7 +9,7 @@ Guidance for AI coding agents in this repository. Keep it short; see `README.md`
 
 ## Setup / Run
 - Expected URL: `http://localhost/ci3-giftshop/` (root `.htaccess` sets `RewriteBase /ci3-giftshop/`).
-- Import schema+seed: `SOURCE sql/giftshop.sql;` (creates `categories`, `tags`, `products`, `users`, `reservations`, `reservation_items`, `inventory_logs`). Legacy helper: `sql/migrate_upload_paths.sql`.
+- Import schema+seed: `SOURCE sql/giftshop.sql;` (creates `categories`, `tags`, `products`, `users`, `reservations`, `reservation_items`, `inventory_logs`). XAMPP import/drop guide: `sql/README.md`. Legacy helper: `sql/migrate_upload_paths.sql`.
 - Config is in `application/config/*.php` (no `.env`): DB in `database.php` (default `127.0.0.1`, `root`, empty password), base URL in `config.php`, routes in `routes.php`.
 - If the app path changes, update both `RewriteBase` (`.htaccess`) and `base_url` (`application/config/config.php`).
 
