@@ -7,9 +7,13 @@ class HomeController extends CI_Controller {
 	// Wrapped in the public header and shared footer like every other page.
 	public function index()
 	{
+		$this->load->model('Announcement_model');
+
 		$data = array(
 			'title' => 'Capitol University Official Giftshop',
-			'active' => 'home'
+			'active' => 'home',
+			'featured' => $this->Announcement_model->get_featured(),
+			'updates' => $this->Announcement_model->get_latest_updates(3)
 		);
 
 		$this->load->view('templates/public_header', $data);

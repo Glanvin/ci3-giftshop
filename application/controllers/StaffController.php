@@ -14,6 +14,7 @@ class StaffController extends CI_Controller {
 		$this->load->model('Category_model');$this->load->model('Reservation_model');
 		$this->load->model('Tag_model');
 		$this->load->library('upload');$this->config->load('form_rules');
+		$this->load->model('Announcement_model');
 
 		if ( ! $this->User_model->is_staff($this->session->userdata('role'))) {
 			redirect('auth/login');
@@ -30,7 +31,8 @@ class StaffController extends CI_Controller {
 			'total' => $this->Product_model->get_counts(),
 			'pending' => $this->Reservation_model->count_pending(),
 			'completed' => $this->Reservation_model->count_completed(),
-			'recent' => $this->Reservation_model->get_recent(5)
+			'recent' => $this->Reservation_model->get_recent(5),
+			'announcements' => $this->Announcement_model->get_all()
 		);
 
 		$this->load->view('templates/staff_header',$data);
@@ -632,4 +634,90 @@ class StaffController extends CI_Controller {
 
 		return array('image_url' => '', 'error' => 'Error: ' . strip_tags($this->upload->display_errors()));
 	}
+
+
+public function add_announcement()
+	{
+		if ($this->input->method(TRUE) !== 'POST') {
+			redirect('StaffController/dashboard');
+		}
+
+		$type = $this->input->post('type', TRUE) === 'featured' ? 'featured' : 'update';
+		$badge_color = $this->input->post('badge_color', TRUE) === 'maroon' ? 'maroon' : 'gold';
+		$event_date = $this->input->post('event_date', TRUE);
+		$description = trim((string) $this->input->post('description', TRUE));
+
+		if ($description === '' || $event_date === '') {
+			set_notification('danger', 'Please fill in the date and description.');
+			redirect('StaffController/dashboard');
+			return;
+		}
+
+		$upload = $this->_upload_product_image('announce_' . time() . '_');
+		if ($upload['error'] !== NULL) {
+			set_notification('danger', $upload['error']);
+			redirect('StaffController/dashboard');
+			return;
+		}
+
+		$data = array(
+			'type' => $type,
+			'badge_text' => trim((string) $this->input->post('badge_text', TRUE)) ?: ($type === 'featured' ? 'NEW' : 'Restock'),
+			'badge_color' => $badge_color,
+			'title' => $type === 'featured' ? trim((string) $this->input->post('title', TRUE)) : NULL,
+			'description' => $description,
+			'image_url' => $upload['image_url'] !== '' ? $upload['image_url'] : NULL,
+			'event_date' => $event_date
+		);
+
+		$this->Announcement_model->add($data);
+		set_notification('success', 'Announcement added successfully.');
+		redirect('StaffController/dashboard');
+	}
+
+	public function update_announcement($id)
+	{
+		if ($this->input->method(TRUE) !== 'POST') {
+			redirect('StaffController/dashboard');
+		}
+
+		$type = $this->input->post('type', TRUE) === 'featured' ? 'featured' : 'update';
+		$badge_color = $this->input->post('badge_color', TRUE) === 'maroon' ? 'maroon' : 'gold';
+
+		$upload = $this->_upload_product_image('announce_' . time() . '_');
+		if ($upload['error'] !== NULL) {
+			set_notification('danger', $upload['error']);
+			redirect('StaffController/dashboard');
+			return;
+		}
+
+		$fields = array(
+			'type' => $type,
+			'badge_text' => trim((string) $this->input->post('badge_text', TRUE)) ?: ($type === 'featured' ? 'NEW' : 'Restock'),
+			'badge_color' => $badge_color,
+			'title' => $type === 'featured' ? trim((string) $this->input->post('title', TRUE)) : NULL,
+			'description' => trim((string) $this->input->post('description', TRUE)),
+			'event_date' => $this->input->post('event_date', TRUE)
+		);
+
+		if ($upload['image_url'] !== '') {
+			$fields['image_url'] = $upload['image_url'];
+		}
+
+		$this->Announcement_model->update((int) $id, $fields);
+		set_notification('success', 'Announcement updated.');
+		redirect('StaffController/dashboard');
+}
+
+	public function delete_announcement($id)
+	{
+		if ($this->input->method(TRUE) !== 'POST') {
+			redirect('StaffController/dashboard');
+		}
+
+		$this->Announcement_model->delete((int) $id);
+		set_notification('success', 'Announcement deleted.');
+		redirect('StaffController/dashboard');	
+	}
+
 }

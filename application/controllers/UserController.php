@@ -13,6 +13,7 @@ class UserController extends CI_Controller {
 		$this->load->model('Reservation_model');
 		$this->load->library('cart');
 		$this->config->load('form_rules');
+		$this->load->model('Announcement_model');
 
 		if ( ! $this->session->userdata('user_id')) {
 			redirect('auth/login');
@@ -31,7 +32,9 @@ class UserController extends CI_Controller {
 			'active' => 'home',
 			'user_data' => $user_data,
 			'stats' => $this->Reservation_model->user_stats($user_id),
-			'history' => $this->Reservation_model->get_user_reservations($user_id)
+			'history' => $this->Reservation_model->get_user_reservations($user_id),
+			'featured' => $this->Announcement_model->get_featured(),
+			'updates' => $this->Announcement_model->get_latest_updates(3)
 		);
 
 		$this->load->view('templates/user_header', $data);
