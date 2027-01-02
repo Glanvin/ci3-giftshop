@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo isset($title) ? $title : 'Staff Panel'; ?></title>
+    <link rel="icon" type="image/jpeg" href="<?php echo base_url('assets/images/culogo.jpg'); ?>">
+    <link rel="apple-touch-icon" href="<?php echo base_url('assets/images/culogo.jpg'); ?>">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -27,7 +29,7 @@
     <div class="navbar-nav d-flex justify-content-between align-items-center w-100">
 
         <div class="d-flex align-items-center">
-            <img src="<?php echo base_url('uploads/products/culogo.jpg'); ?>" class="logo-gold-outline" alt="Logo">
+            <img src="<?php echo base_url('assets/images/culogo.jpg'); ?>" class="logo-gold-outline" alt="Logo">
             <div class="brand-text">
                 <h1>Staff Panel</h1>
                 <span>Official Giftshop</span>

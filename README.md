@@ -19,19 +19,21 @@ raw SQL in views.
    composer install
    ```
 
-2. Create your local environment file from the sample and set database values:
+2. Create your local environment file from the sample and set your values:
 
    ```bash
    cp .env.sample .env
    ```
 
-   `.env` is gitignored. Database keys (used by `application/config/database.php`):
+   `.env` is gitignored. Keys (used by `application/config/database.php` and `application/config/config.php`):
 
    ```env
    DB_HOST=127.0.0.1
    DB_USERNAME=root
    DB_PASSWORD=
    DB_NAME=db_CUGiftshop
+
+   APP_BASE_URL=http://localhost/
    ```
 
 3. Create the database and tables, then seed demo data. See
@@ -50,8 +52,7 @@ raw SQL in views.
    prefix needed).
 
 4. If the site is NOT at `http://localhost/ci3-giftshop`, update
-   `RewriteBase` in the root `.htaccess` (and `base_url` in
-   `application/config/config.php`).
+   `RewriteBase` in the root `.htaccess` (and `APP_BASE_URL` in `.env`).
 
 5. Serve the app, e.g. via Apache VirtualHost pointing at this folder.
 

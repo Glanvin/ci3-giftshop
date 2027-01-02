@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo isset($title) ? $title : 'Capitol University Official Giftshop'; ?></title>
+    <link rel="icon" type="image/jpeg" href="<?php echo base_url('assets/images/culogo.jpg'); ?>">
+    <link rel="apple-touch-icon" href="<?php echo base_url('assets/images/culogo.jpg'); ?>">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -13,7 +15,7 @@
     <nav class="navbar navbar-expand-sm customnav">
         <div class="navbar-nav">
             <div class="d-flex align-items-center">
-                <img src="<?php echo base_url('uploads/products/culogo.jpg'); ?>" class="<?php echo ($active ?? '') != 'home' ? 'rounded-circle ' : ''; ?>logo-gold-outline" alt="Logo">
+                <img src="<?php echo base_url('assets/images/culogo.jpg'); ?>" class="<?php echo ($active ?? '') != 'home' ? 'rounded-circle ' : ''; ?>logo-gold-outline" alt="Logo">
                 <div class="brand-text">
                     <h1>Capitol University</h1>
                     <span>Official Giftshop</span>
