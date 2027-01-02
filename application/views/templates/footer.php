@@ -26,8 +26,8 @@
 
             <div class="col-md-3 contact-info">
                 <h4 class="footer-gold-title">Contact Info</h4>
-                <p><i class="bi bi-geo-alt"></i> CU Campus, Building idk</p>
-                <p><i class="bi bi-telephone-fill"></i> Support: 000-000-00000</p>
+                <p><i class="bi bi-geo-alt"></i> Corrales Avenue / Osmeña Street Extensions, Barangay 23, Cagayan de Oro City, 9000 Misamis Oriental, Philippines</p>
+                <p><i class="bi bi-telephone-fill"></i> Support: 0909 465 4938</p>
                 <p><i class="bi bi-envelope-fill"></i> support@cu.edu.ph</p>
                 <p><i class="bi bi-clock-fill"></i> Mon-Fri: 8:00 AM - 5:00 PM</p>
             </div>
@@ -35,7 +35,7 @@
         <hr>
         <div class="row copyright-section text-center">
             <div class="col-12">
-                <p>&copy; 2026 University Giftshop. All rights reserved</p>
+                <p>&copy; 2027 University Giftshop. All rights reserved</p>
             </div>
         </div>
     </div>
