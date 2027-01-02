@@ -1,2 +1,4 @@
 /application/cache/sessions/
 /application/config/database.php
+/vendor/
+/.env

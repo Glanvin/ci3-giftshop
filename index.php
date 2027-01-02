@@ -308,6 +308,24 @@ switch (ENVIRONMENT)
 
 /*
  * --------------------------------------------------------------------
+ * COMPOSER AUTOLOAD & DOTENV
+ * --------------------------------------------------------------------
+ *
+ * Load Composer dependencies and .env values (database config) before
+ * CodeIgniter boots.
+ */
+$composer_autoload = __DIR__ . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
+if (file_exists($composer_autoload)) {
+	require_once $composer_autoload;
+
+	if (class_exists(Dotenv\Dotenv::class) && file_exists(__DIR__ . DIRECTORY_SEPARATOR . '.env')) {
+		$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+		$dotenv->safeLoad();
+	}
+}
+
+/*
+ * --------------------------------------------------------------------
  * LOAD THE BOOTSTRAP FILE
  * --------------------------------------------------------------------
  *

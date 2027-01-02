@@ -13,7 +13,28 @@ raw SQL in views.
 
 ## Setup
 
-1. Create the database and tables, then seed demo data. See
+1. Install PHP dependencies with Composer:
+
+   ```bash
+   composer install
+   ```
+
+2. Create your local environment file from the sample and set database values:
+
+   ```bash
+   cp .env.sample .env
+   ```
+
+   `.env` is gitignored. Database keys (used by `application/config/database.php`):
+
+   ```env
+   DB_HOST=127.0.0.1
+   DB_USERNAME=root
+   DB_PASSWORD=
+   DB_NAME=db_CUGiftshop
+   ```
+
+3. Create the database and tables, then seed demo data. See
    [`sql/README.md`](sql/README.md) for step-by-step XAMPP/phpMyAdmin
    instructions, including how to drop an existing or outdated database first:
 
@@ -28,15 +49,11 @@ raw SQL in views.
    in the DB are relative, so they already work — no CodeIgniter `/index.php`
    prefix needed).
 
-2. Confirm DB credentials in `application/config/database.php`
-   (defaults: host `127.0.0.1`, user `root`, password `''`, database
-   `db_CUGiftshop`, driver `mysqli`).
-
-3. If the site is NOT at `http://localhost/ci3-giftshop`, update
+4. If the site is NOT at `http://localhost/ci3-giftshop`, update
    `RewriteBase` in the root `.htaccess` (and `base_url` in
    `application/config/config.php`).
 
-4. Serve the app, e.g. via Apache VirtualHost pointing at this folder.
+5. Serve the app, e.g. via Apache VirtualHost pointing at this folder.
 
 ## Demo Accounts
 
